@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 
 const authRouter = require('./routes/authRoute.js');
 const profileRouter = require('./routes/profileRoute.js');
+const connectionRouter = require('./routes/connection.js')
 
 const app = express();
 
@@ -15,7 +16,8 @@ app.use(cors({ origin: ['http://127.0.0.1:5500', 'http://localhost:5500'] }));
 
 
 app.use('/auth', authRouter);
-app.use('/', profileRouter)
+app.use('/profile', profileRouter)
+app.use('/conntection', connectionRouter)
 
 
 setup();

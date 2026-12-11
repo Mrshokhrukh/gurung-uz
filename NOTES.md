@@ -11,7 +11,13 @@
     - DELETE: /profile/delete - profilni ochirish
 
 3. CONNECTIONS
-    - /conntection/request/send/:requestID
-    - /conntection/request/accept/:requestID
-    - /conntection/request/ignore/:requestID
-    - /conntection/request/cencellRequestSend/:requestID
+    - /conntection/request/:status/:requestID
+    - status: followRequest | cencellRequest | accept | reject
+    - requestID: ObjectId
+
+
+     
+        - hozirgi userni aniqlisla
+        - shu userni databasedan parolini olasila
+        - hozirgi parolni databasedagi parol bilan solishtilari 
+        - agar togri bolsa user parolini yangi parolni hash qilib yangittan saqlab qoyasila (patch);
