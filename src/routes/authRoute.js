@@ -5,7 +5,6 @@ const jwt = require('jsonwebtoken');
 
 const authRouter = express.Router();
 
-
 authRouter.post('/signup', async (req, res) => {
   try {
     const { firstName, lastName, email, phoneNumber, password, gender } = req.body;

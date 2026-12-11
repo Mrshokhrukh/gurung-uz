@@ -17,7 +17,7 @@ app.use(cors({ origin: ['http://127.0.0.1:5500', 'http://localhost:5500'] }));
 
 app.use('/auth', authRouter);
 app.use('/profile', profileRouter)
-app.use('/conntection', connectionRouter)
+app.use('/connection', connectionRouter)
 
 
 setup();
