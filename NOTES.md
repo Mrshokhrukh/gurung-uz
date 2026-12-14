@@ -17,7 +17,4 @@
 
 
      
-        - hozirgi userni aniqlisla
-        - shu userni databasedan parolini olasila
-        - hozirgi parolni databasedagi parol bilan solishtilari 
-        - agar togri bolsa user parolini yangi parolni hash qilib yangittan saqlab qoyasila (patch);
+ 

@@ -15,12 +15,7 @@ const ConnectionRequestSchema = new Schema(
       type: String,
       required: true,
       enum: {
-        values: [
-          'followRequest',
-          'cencellRequest',
-          'acceptRequest',
-          'rejectRequest',
-        ],
+        values: ['followRequest', 'accepted', 'rejected'],
         message: '{VALUE} togri status emas!!',
       },
     },
@@ -29,6 +24,9 @@ const ConnectionRequestSchema = new Schema(
     timestamps: true,
   },
 );
+
+// compount index
+ConnectionRequestSchema.index({ fromUserId: 1, toUserId: 1 });
 
 ConnectionRequestSchema.pre('save', async function () {
   const currentRequest = this;

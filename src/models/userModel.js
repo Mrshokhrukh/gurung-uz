@@ -87,12 +87,15 @@ userScheme.methods.checkPassword = async function (password) {
   return isPasswordCorrect;
 };
 
-userScheme.methods.getJsonWebToken = async function() {
+userScheme.methods.getJsonWebToken = async function () {
   const user = this;
-  const token = jwt.sign({ id: user._id }, 'gurung-social-application@2026', {expiresIn: '1d'});
+  const token = jwt.sign({ id: user._id }, 'gurung-social-application@2026', {
+    expiresIn: '1d',
+  });
   return token;
-}
+};
 
 const User = mongoose.model('user', userScheme);
 
 module.exports = { User };
+
