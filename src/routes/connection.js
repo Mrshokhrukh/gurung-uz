@@ -4,10 +4,7 @@ const ConnectionModel = require('../models/connectionModel');
 const { User } = require('../models/userModel');
 const connectionRouter = express.Router();
 
-connectionRouter.post(
-  '/request/:status/:toUserId',
-  checkUserAuth,
-  async (req, res) => {
+connectionRouter.post('/request/:status/:toUserId', checkUserAuth, async (req, res) => {
     try {
       const fromUserId = req.user.id;
       const toUserId = req.params.toUserId;
@@ -38,6 +35,7 @@ connectionRouter.post(
 
       const senderUser = req.user;
       const recieverUser = await User.findOne({ _id: toUserId });
+
       if (!recieverUser) {
         throw new Error('qabul qiluvchi user topilmadi 404!');
       }
@@ -48,6 +46,7 @@ connectionRouter.post(
         message: `${senderUser.firstName} ${recieverUser.firstName} ga ${status} yubordi`,
         request,
       });
+      
     } catch (error) {
       res.status(400).send(error.message);
     }

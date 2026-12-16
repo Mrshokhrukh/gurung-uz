@@ -1,4 +1,6 @@
+
 const mongoose = require('mongoose');
+
 const DATABASE_URI =
   'mongodb+srv://shokhrukhdot_db_user:shokhrukhdot_db_user-sn2@cluster0.4whwhan.mongodb.net/gurung';
 

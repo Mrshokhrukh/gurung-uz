@@ -48,7 +48,9 @@ authRouter.post('/login', async (req, res) => {
     }
     
     const token = await user.getJsonWebToken();
-    res.cookie('token', token)
+
+    res.cookie('token', token);
+
     res.send(user)
 
   } catch (error) {
@@ -58,8 +60,9 @@ authRouter.post('/login', async (req, res) => {
 
 authRouter.post('/logout', async (req, res) => { 
   
-  res.clearCookie('token');
+  res.cookie('token', null);
   res.send({ message: 'logout success' });
+  
   
 })
 

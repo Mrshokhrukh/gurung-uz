@@ -14,11 +14,9 @@ app.use(cookieParser());
 
 app.use(cors({ origin: ['http://127.0.0.1:5500', 'http://localhost:5500'] }));
 
-
 app.use('/auth', authRouter);
 app.use('/profile', profileRouter)
 app.use('/connection', connectionRouter)
-
 
 setup();
 async function setup() {
@@ -27,3 +25,5 @@ async function setup() {
     console.log('server is running on port 7777');
   });
 }
+
+

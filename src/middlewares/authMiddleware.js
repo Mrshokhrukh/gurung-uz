@@ -9,7 +9,7 @@ const checkUserAuth = async (req, res, next) => {
         if (!token) {
             throw new Error('unauthorized')
         }
-
+        
         const decodedToken = await jwt.verify(token, 'gurung-social-application@2026')
         
         const { id } = decodedToken;

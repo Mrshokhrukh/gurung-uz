@@ -8,10 +8,8 @@ const profileRouter = express.Router();
 
 profileRouter.get('/', checkUserAuth, async (req, res) => {
   try {
-
     const user = req.user;
     res.send(user);
-    
   } catch (err) {
     res.status(401).send(err.message)
   }

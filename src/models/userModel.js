@@ -89,9 +89,11 @@ userScheme.methods.checkPassword = async function (password) {
 
 userScheme.methods.getJsonWebToken = async function () {
   const user = this;
+ 
   const token = jwt.sign({ id: user._id }, 'gurung-social-application@2026', {
     expiresIn: '1d',
   });
+
   return token;
 };
 
