@@ -6,10 +6,12 @@ const ConnectionRequestSchema = new Schema(
     fromUserId: {
       type: ObjectId,
       required: true,
+      ref: 'user',
     },
     toUserId: {
       type: ObjectId,
       required: true,
+      ref: 'user',
     },
     status: {
       type: String,

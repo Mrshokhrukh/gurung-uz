@@ -5,7 +5,9 @@ const cookieParser = require('cookie-parser');
 
 const authRouter = require('./routes/authRoute.js');
 const profileRouter = require('./routes/profileRoute.js');
-const connectionRouter = require('./routes/connection.js')
+const connectionRouter = require('./routes/connection.js');
+const userRouter = require('./routes/userRoute.js');
+
 
 const app = express();
 
@@ -17,6 +19,7 @@ app.use(cors({ origin: ['http://127.0.0.1:5500', 'http://localhost:5500'] }));
 app.use('/auth', authRouter);
 app.use('/profile', profileRouter)
 app.use('/connection', connectionRouter)
+app.use('/user/', userRouter)
 
 setup();
 async function setup() {
@@ -25,5 +28,7 @@ async function setup() {
     console.log('server is running on port 7777');
   });
 }
+
+
 
 

@@ -1,7 +1,7 @@
 const express = require('express');
+const { User } = require('../models/userModel');
 const checkUserAuth = require('../middlewares/authMiddleware');
 const ConnectionModel = require('../models/connectionModel');
-const { User } = require('../models/userModel');
 const connectionRouter = express.Router();
 
 connectionRouter.post('/request/:status/:toUserId', checkUserAuth, async (req, res) => {
@@ -46,7 +46,7 @@ connectionRouter.post('/request/:status/:toUserId', checkUserAuth, async (req, r
         message: `${senderUser.firstName} ${recieverUser.firstName} ga ${status} yubordi`,
         request,
       });
-      
+
     } catch (error) {
       res.status(400).send(error.message);
     }
@@ -91,5 +91,6 @@ connectionRouter.post(
     }
   },
 );
+
 
 module.exports = connectionRouter;
