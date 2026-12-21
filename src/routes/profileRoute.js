@@ -5,7 +5,6 @@ const checkUserAuth = require('../middlewares/authMiddleware');
 
 const profileRouter = express.Router();
 
-
 profileRouter.get('/', checkUserAuth, async (req, res) => {
   try {
     const user = req.user;
@@ -29,7 +28,7 @@ profileRouter.patch('/update', checkUserAuth, async (req, res) => {
 
     Object.keys(req.body).forEach(key => updatedUser[key] = req.body[key])
 
-   await updatedUser.save()
+    await updatedUser.save()
     
     res.json({ message: `${updatedUser.firstName} updated profile successfully !`, user: updatedUser })
     

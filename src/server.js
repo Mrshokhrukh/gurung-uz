@@ -7,7 +7,7 @@ const authRouter = require('./routes/authRoute.js');
 const profileRouter = require('./routes/profileRoute.js');
 const connectionRouter = require('./routes/connection.js');
 const userRouter = require('./routes/userRoute.js');
-
+const postRouter = require('./routes/postRoute.js');
 
 const app = express();
 
@@ -16,10 +16,18 @@ app.use(cookieParser());
 
 app.use(cors({ origin: ['http://127.0.0.1:5500', 'http://localhost:5500'] }));
 
+app.use('/health', (req, res)=>{
+  res.json({
+    status: 'success',
+    time: new Date().toLocaleTimeString('uz')
+  })
+})
+
 app.use('/auth', authRouter);
 app.use('/profile', profileRouter)
 app.use('/connection', connectionRouter)
 app.use('/user/', userRouter)
+app.use('/post', postRouter)
 
 setup();
 async function setup() {
