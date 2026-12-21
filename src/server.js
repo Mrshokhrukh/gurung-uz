@@ -18,7 +18,7 @@ app.use(cors({ origin: ['http://127.0.0.1:5500', 'http://localhost:5500'] }));
 
 app.use('/health', (req, res)=>{
   res.json({
-    status: 'success',
+    status: 'server is running...',
     time: new Date().toLocaleTimeString('uz')
   })
 })
